@@ -5,12 +5,12 @@
 // Estos valores no son secretos (identifican el proyecto); la protección de los
 // datos la dan las reglas de Firestore (archivo firestore.rules).
 export const firebaseConfig = {
-  apiKey: 'PEGA_AQUI_TU_API_KEY',
-  authDomain: 'TU-PROYECTO.firebaseapp.com',
-  projectId: 'TU-PROYECTO',
-  storageBucket: 'TU-PROYECTO.appspot.com',
-  messagingSenderId: '000000000000',
-  appId: 'PEGA_AQUI_TU_APP_ID',
+  apiKey: 'AIzaSyA9aYcgCz71UBf57Oj6K6Bw0ggiF4yOwQ4',
+  authDomain: 'genograma-clinico-upn.firebaseapp.com',
+  projectId: 'genograma-clinico-upn',
+  storageBucket: 'genograma-clinico-upn.firebasestorage.app',
+  messagingSenderId: '392564813112',
+  appId: '1:392564813112:web:8545d5a01772cacaca25cd',
 };
 
 // Dirección del servicio del asistente de IA (opcional). Déjala vacía para que
