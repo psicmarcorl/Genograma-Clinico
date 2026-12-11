@@ -1,0 +1,59 @@
+rules_version = '2';
+
+// Reglas de seguridad de Genograma Clínico.
+// Cada documento lleva created_by_id = uid de quien lo creó, y solo esa
+// persona puede leerlo, cambiarlo o borrarlo. Nadie puede cambiar el dueño.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function sesion() {
+      return request.auth != null;
+    }
+
+    function esDueno() {
+      return sesion() && resource.data.created_by_id == request.auth.uid;
+    }
+
+    function creaComoDueno() {
+      return sesion() && request.resource.data.created_by_id == request.auth.uid;
+    }
+
+    function conservaDueno() {
+      return request.resource.data.created_by_id == resource.data.created_by_id;
+    }
+
+    match /genogramas/{id} {
+      allow read, delete: if esDueno();
+      allow create: if creaComoDueno();
+      allow update: if esDueno() && conservaDueno();
+    }
+
+    match /personas/{id} {
+      allow read, delete: if esDueno();
+      allow create: if creaComoDueno();
+      allow update: if esDueno() && conservaDueno();
+    }
+
+    match /vinculos/{id} {
+      allow read, delete: if esDueno();
+      allow create: if creaComoDueno();
+      allow update: if esDueno() && conservaDueno();
+    }
+
+    match /ajustes_ia/{id} {
+      allow read, delete: if esDueno();
+      allow create: if creaComoDueno();
+      allow update: if esDueno() && conservaDueno();
+    }
+
+    // Perfil de cada cuenta: el id del documento es el uid.
+    match /usuarios/{uid} {
+      allow read, write: if sesion() && request.auth.uid == uid;
+    }
+
+    // Todo lo demás queda cerrado.
+    match /{documento=**} {
+      allow read, write: if false;
+    }
+  }
+}
